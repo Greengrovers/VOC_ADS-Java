@@ -79,5 +79,75 @@ public class SList {
     
     public IFIterator iterator() {      // Create a new Iterator 
         return new SListIterator(head); // and let it start from the head of the list.
-    }	
+
+    }
+
+    public void append(Object data) {        // Store a data set at the end of the list.
+        Node newNode = new Node(data, null); // Create a new node, it will be the new last one.
+
+        if (head == null) {                  // Is the list empty?
+            head = newNode;                  // Yes → new node becomes the head.
+            return;
+        }
+
+        Node current = head;                 // Start at the head,
+        while (current.next != null) {       // iterate until the last node is found,
+            current = current.next;          // i.e. the node with next == null.
+        }
+
+        current.next = newNode;              // Link the last node to the new one.
+    }
+    public boolean insert(Object prev, Object data) {   // Insert data behind prev
+        Node current = head;                            // Start at the head
+
+        while (current != null && current.data != prev) { // Search for the prev node
+            current = current.next;
+        }
+
+        if (current == null) {      // prev not found
+            return false;
+        }
+
+        Node newNode = new Node(data, current.next); // Insert behind current
+        current.next = newNode;
+
+        return true;                // Insert successful
+    }
+
+
+    public SList searchAll(IKey key) {          // Search all matching data sets
+        SList result = new SList();             // New list to store all matches
+        Node current = head;                    // Start at head
+
+        while (current != null) {               // Iterate through the whole list
+            if (key.matches(current.data)) {    // Found a matching dataset?
+                result.prepend(current.data);   // Store it in the result list
+            }
+            current = current.next;             // Move to next node
+        }
+
+        return result;                           // Return list with matches
+    }
+    public SList telephoneBookEntry(String firstName, String surName) {
+        SList result = new SList();
+        Node current = head;
+
+        while (current != null) {
+            if (current.data instanceof String) {
+                String entry = (String) current.data;
+
+                // Prüft, ob der Eintrag sowohl Vorname als auch Nachname enthält
+                if (entry.contains(firstName) && entry.contains(surName)) {
+                    result.prepend(entry);
+                }
+            }
+            current = current.next;
+        }
+
+        return result;
+    }
+
 }
+
+
+

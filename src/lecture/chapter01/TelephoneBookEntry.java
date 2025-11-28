@@ -6,7 +6,7 @@ public class TelephoneBookEntry {
     protected String city;
     protected String street;
     protected String[] phoneNumbers;
-    
+
     public TelephoneBookEntry(String name, String surName, String city, String street, String[] phoneNumbers) {
         this.name = name;
         this.surName = surName;
@@ -34,4 +34,7 @@ public class TelephoneBookEntry {
     public String[] getPhoneNumbers() { return phoneNumbers; }
 
     public void setPhoneNumbers(String[] phoneNumbers) { this.phoneNumbers = phoneNumbers.clone(); }
+
+    public void addPhoneNumber(String s) {
+    }
 }
