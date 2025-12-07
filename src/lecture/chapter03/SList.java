@@ -1,12 +1,14 @@
 package lecture.chapter03;
 
 public class SList {
-    protected Node head = null; // The head of the list.
+    public Node head = null; // The head of the list.
     
-    protected static class Node { // Single chained nodes - a recursive data structure.
+    public static class Node { // Single chained nodes - a recursive data structure.
         public Node next = null;		  // Reference to the next node.
         public Object data = null;		  // Reference to the stored data set.
-        
+
+
+
         public Node(Object data, Node next) { // Construct a new node by
             this.data = data;		          // storing the data set,
             this.next = next;                 // and refer the next node.
@@ -32,7 +34,7 @@ public class SList {
         return foundNode != null ? foundNode.data : null;
     }
     
-    protected void removeNextNode(Node prev) { // Remove the next node of the passed one.
+    public void removeNextNode(Node prev) { // Remove the next node of the passed one.
         if (prev == null && head != null) {  // Shall we delete the first node?
             head = head.next;                // Yes, thus delete it!
         } else if (prev != null && prev.next != null){ // Is there a node to delete?
@@ -146,6 +148,8 @@ public class SList {
 
         return result;
     }
+
+
 
 }
 

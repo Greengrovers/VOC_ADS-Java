@@ -3,9 +3,9 @@ package lecture.chapter03;
 import lib.Queue;
 
 public class BTree {
-    protected Node root = null;	// The root of the tree
+    public Node root = null;	// The root of the tree
     
-    protected static class Node {
+    public static class Node {
         public Node parent = null;	// Reference to the parent node
         public Node right = null;	// Reference to the right child-node
         public Node left = null;	// Reference to the left child-node
@@ -205,6 +205,14 @@ public class BTree {
             if (current.right != null)        // If the right node also exists
                 queue.enqueue(current.right); // enqueue it also
             return current.data;              // Return the dequeued data set
+        }
+        public void remove(Object data) {
+            if (root == null) {
+                return;
+            }
+            IKey key = new ReferenceKey(data);        // vergleicht per equals()
+            Node toRemove = breadthFirstSearch(root, key); // vorhandene Methode!
+            remove(toRemove);
         }
     }
     
