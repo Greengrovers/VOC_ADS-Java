@@ -1,6 +1,10 @@
 package lecture.chapter04;
 
-public class BinarySearch {
+import lecture.chapter03.IComparator;
+
+public class BinarySearch extends BinaryTree{
+
+
     public static int binarySearch(int[] array, int key) {
         int min = 0;
         int max = array.length - 1;

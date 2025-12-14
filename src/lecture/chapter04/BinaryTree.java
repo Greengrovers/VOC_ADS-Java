@@ -1,9 +1,11 @@
 package lecture.chapter04;
 
+import lecture.chapter03.IComparator;
 import lib.Queue;
 import lecture.chapter03.BTree;
 import lecture.chapter03.IKey;
 import lecture.chapter03.ReferenceKey;
+
 
 public class BinaryTree extends BTree {
 
@@ -75,4 +77,23 @@ public class BinaryTree extends BTree {
         Node toRemove = breadthFirstSearch(root, key);
         remove(toRemove);
     }
+
+//    public Node binarySearch(Node current, IKey key) {
+//    Node found = null;
+//        if (current != null) {
+//        if (key.equals(current.data)) {
+//            found = current;
+//        } else {
+//            switch (IComparator.compare(current.data, key)) {
+//                case 1:
+//                    found = binarySearch(current.left, key);
+//                    break;
+//                case 0: case-1:
+//                    found = binarySearch(current.right, key);
+//                    break;
+//            }
+//        }
+//    }
+//return found;
+//    }
 }
